@@ -1,0 +1,118 @@
+import { ScenarioDefinition, ScenarioId } from '../types/telemetry';
+
+export const SCENARIOS: Record<ScenarioId, ScenarioDefinition> = {
+  normal: {
+    id: 'normal',
+    label: 'Normal Operation',
+    shortLabel: 'Normal',
+    description: 'Healthy 3-phase/single-phase irrigation pump running on dry-to-moderate loam soil with intact winding insulation and < 4 mA residual leakage.',
+    expectedRisk: 'Normal',
+    targets: {
+      leakageCurrentMa: 3.4,
+      voltageV: 231,
+      soilMoisturePct: 34,
+      loadCurrentA: 6.8,
+      motorTempC: 46,
+    },
+    jitter: {
+      leakage: 0.6,
+      voltage: 2.2,
+      moisture: 1.0,
+      current: 0.3,
+      temp: 0.8,
+    },
+  },
+  wet_soil: {
+    id: 'wet_soil',
+    label: 'Wet Soil',
+    shortLabel: 'Wet Soil',
+    description: 'Heavy monsoon saturation around pump pad (84% soil moisture) lowers ground impedance, raising touch and step-voltage sensitivity even at moderate leakage.',
+    expectedRisk: 'Warning',
+    targets: {
+      leakageCurrentMa: 16.5,
+      voltageV: 226,
+      soilMoisturePct: 84,
+      loadCurrentA: 7.4,
+      motorTempC: 51,
+    },
+    jitter: {
+      leakage: 1.8,
+      voltage: 2.5,
+      moisture: 1.5,
+      current: 0.4,
+      temp: 1.0,
+    },
+  },
+  abnormal_voltage: {
+    id: 'abnormal_voltage',
+    label: 'Abnormal Voltage',
+    shortLabel: 'Voltage Fault',
+    description: 'Rural feeder line surge (264 V) with harmonic imbalance stresses motor winding insulation and elevates capacitive leakage toward dangerous thresholds.',
+    expectedRisk: 'Warning',
+    targets: {
+      leakageCurrentMa: 21.0,
+      voltageV: 264,
+      soilMoisturePct: 48,
+      loadCurrentA: 9.8,
+      motorTempC: 72,
+    },
+    jitter: {
+      leakage: 2.0,
+      voltage: 4.5,
+      moisture: 1.2,
+      current: 0.6,
+      temp: 1.4,
+    },
+  },
+  electrical_leakage: {
+    id: 'electrical_leakage',
+    label: 'Electrical Leakage',
+    shortLabel: 'Leakage Fault',
+    description: 'Damaged stator insulation combined with wet earth contact produces 46 mA earth leakage current—exceeding the 30 mA ventricular fibrillation threshold.',
+    expectedRisk: 'Critical',
+    targets: {
+      leakageCurrentMa: 46.5,
+      voltageV: 238,
+      soilMoisturePct: 76,
+      loadCurrentA: 12.6,
+      motorTempC: 79,
+    },
+    jitter: {
+      leakage: 3.5,
+      voltage: 3.0,
+      moisture: 1.5,
+      current: 0.8,
+      temp: 1.5,
+    },
+  },
+  emergency_shutdown: {
+    id: 'emergency_shutdown',
+    label: 'Emergency Shutdown',
+    shortLabel: 'E-Shutdown',
+    description: 'Severe phase-to-frame fault (78 mA leakage on flooded 92% soil) triggers immediate solid-state relay disconnection to protect the farmer.',
+    expectedRisk: 'Critical',
+    targets: {
+      leakageCurrentMa: 78.0,
+      voltageV: 271,
+      soilMoisturePct: 92,
+      loadCurrentA: 15.2,
+      motorTempC: 91,
+    },
+    jitter: {
+      leakage: 4.0,
+      voltage: 3.5,
+      moisture: 1.0,
+      current: 0.7,
+      temp: 1.2,
+    },
+    forceShutdown: true,
+  },
+};
+
+export const SCENARIO_LIST: ScenarioDefinition[] = [
+  SCENARIOS.normal,
+  SCENARIOS.wet_soil,
+  SCENARIOS.abnormal_voltage,
+  SCENARIOS.electrical_leakage,
+  SCENARIOS.emergency_shutdown,
+];

@@ -1,0 +1,6 @@
+{
+  "name": "FarmLife — AI-Powered Agricultural Electrical Safety System",
+  "description": "Interactive industrial IoT prototype for preventing farmer electrocution near agricultural water pumps with real-time virtual sensors, AI risk detection, 3D farm simulation, automated emergency shutdown, and bilingual English/Telugu alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
